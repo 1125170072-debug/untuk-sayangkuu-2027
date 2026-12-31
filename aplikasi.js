@@ -97,7 +97,7 @@
   function startMusic(){
     if(!askedAudio){askedAudio=true;playSong()}
   }
-  music.volume=.58;
+  music.volume=1;
   ['play','pause','error','ended'].forEach(e=>music.addEventListener(e,syncMusic));
   sound.onclick=()=>{askedAudio=true;if(music.paused)playSong();else music.pause()};
   syncMusic();
