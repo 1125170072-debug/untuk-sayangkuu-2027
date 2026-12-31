@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 160">
+<defs>
+<linearGradient id="silk" x1="0" y1=".23" x2="1" y2=".8">
+<stop stop-color="#efa220"/><stop offset=".16" stop-color="#ffdc69"/><stop offset=".36" stop-color="#fff2a8"/><stop offset=".59" stop-color="#ffd45d"/><stop offset=".91" stop-color="#ffbd2c"/><stop offset="1" stop-color="#ffeb7b"/></linearGradient>
+<linearGradient id="bend" x2=".2" y2="1">
+<stop stop-color="#d78510"/><stop offset=".25" stop-color="#f0a114"/><stop offset="1" stop-color="#ffe16d"/></linearGradient>
+<linearGradient id="fold" x2=".4" y2="1">
+<stop stop-color="#eba731"/><stop offset=".22" stop-color="#fff497"/><stop offset=".52" stop-color="#ffe266"/><stop offset="1" stop-color="#ee9718"/></linearGradient>
+<g id="loop" stroke-linejoin="round">
+<path d="M119 62C91 76 103 133 20 147L31 126L9 119C80 116 82 68 115 55Z" fill="url(#silk)" stroke="#eca632"/>
+<path d="M103 70C87 92 82 124 27 134" fill="none" stroke="#fffaaf" stroke-width="3" opacity=".65"/>
+<path d="M115 59C70 86 26 97 13 78Q0 57 20 34C43 0 88 37 115 59Z" stroke="#efae37" fill="url(#bend)"/>
+<path d="M116 57C91 43 47 -8 25 16C16 25 6 57 12 72C23 39 85 80 116 63Z" stroke="#e9a331" fill="url(#silk)"/>
+<path d="M17 62C34 34 73 68 109 61M25 22C44 -4 85 47 110 56" fill="none" stroke="#fffbd5" stroke-width="2.1" opacity=".82"/>
+<path d="M20 79C46 94 78 75 108 66" fill="none" stroke="#ffef8c" stroke-width="2"/>
+</g></defs>
+<use xlink:href="#loop"/><use xlink:href="#loop" transform="translate(240 0) scale(-1 1)"/>
+<path d="M106 47Q117 40 132 47Q139 60 133 74Q121 83 106 75Q99 63 106 47Z" fill="url(#fold)" stroke="#eb9a12"/><path d="M108 50Q113 45 128 48" fill="none" stroke="#ffffce" stroke-width="3"/>
+</svg>

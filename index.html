@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff1c4">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Ada kejutan buat kamu ♡</title>
+  <meta name="description" content="Ada satu surat kecil buat kamu. Buka kalau sudah siap, ya.">
+  <link rel="icon" href="assets/hati.svg">
+  <link rel="preload" href="assets/font/Nunito_700Bold.ttf" as="font" crossorigin>
+  <link rel="preload" href="assets/ilustrasi/nailong-0.webp" as="image">
+  <link rel="stylesheet" href="gaya.css">
+  <script defer src="data.js"></script>
+  <script defer src="kunci.js"></script>
+  <script defer src="aplikasi.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 19 2 13.3 2 8.1C2 2.7 9 1 12 6.2C15 1 22 2.7 22 8.1C22 13.3 15 19 12 21Z"/></symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+      <symbol id="del" viewBox="0 0 24 24"><path d="M8 5H20Q22 5 22 7V17Q22 19 20 19H8L2 12Z M12 9.6l5 5m-5 0 5-5"/></symbol>
+      <symbol id="music" viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.4"/><ellipse cx="17" cy="15.5" rx="3" ry="2.4"/></symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M4 3l16 18"/></symbol>
+      <symbol id="redo" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.6 9"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="message" viewBox="0 0 24 24"><path d="M4 17a9.7 9.7 0 1 1 4 4l-6 1.4Z"/><path d="M7 7q1-1 2 0l1.5 2.7-1 1.2q1.3 2.8 4.3 3.7l1.1-1.3 3 1.5q0 3.5-4.2 2.5Q7.6 15 6.6 9Z" fill="currentColor" stroke-width=".8"/></symbol>
+    </defs>
+  </svg>
+  <div id="sky" aria-hidden="true"></div>
+  <main>
+    <article id="card" aria-label="Kejutan tahun baru">
+      <div class="paper" aria-hidden="true"></div>
+      <img class="ribbon" src="assets/pita.svg" alt="">
+      <div class="controls">
+        <button id="prev" class="round" type="button" aria-label="Kembali" hidden><svg><use href="#back"/></svg></button>
+        <button id="sound" class="round" type="button" aria-label="Putar musik" aria-pressed="false">
+          <svg><use href="#music"/><use class="slash" href="#mute"/></svg>
+        </button>
+      </div>
+      <div id="screens">
+        <!-- 1. Gerbang PIN -->
+        <section id="gate" class="screen">
+          <h1 tabindex="-1">Halo, <span class="nama">sayangkuu</span>!<br><span class="accent">Ada kejutan buatmu</span></h1>
+          <div class="hero">
+            <i class="spark"></i><i class="spark"></i>
+            <img class="art" src="assets/ilustrasi/nailong-0.webp" alt="Nailong membawa amplop dengan segel hati">
+          </div>
+          <p id="pinHint" class="sub">Masukkan PIN untuk buka suratnya</p>
+          <div class="pin" id="pin" role="img" aria-label="0 dari 6 angka diisi"></div>
+          <div class="keys" id="keys" role="group" aria-label="Papan angka">
+            <button>1</button><button>2</button><button>3</button>
+            <button>4</button><button>5</button><button>6</button>
+            <button>7</button><button>8</button><button>9</button>
+            <button id="clear" class="minor" aria-label="Hapus semua angka">Reset</button>
+            <button>0</button>
+            <button id="erase" aria-label="Hapus angka terakhir"><svg><use href="#del"/></svg></button>
+          </div>
+          <p class="hint" id="hint" role="status"></p>
+          <noscript>Aktifkan JavaScript untuk membuka surat ini.</noscript>
+        </section>
+        <!-- 2. Setelah PIN -->
+        <section id="welcome" class="screen" hidden>
+          <div class="hero"><i class="spark"></i><i class="spark"></i>
+            <img class="art" src="assets/ilustrasi/nailong-1.webp" alt="Nailong mengintip dari balik pintu"></div>
+          <h1 tabindex="-1">Cilukbaaa!<br><span class="accent">Berhasil dibuka!</span></h1>
+          <p>Hihi, ternyata kamu masih ingat. Aku udah nungguin kamu dari tadi, <span class="nama"></span>.</p>
+          <button class="cta" data-next>Ketuk di sini, sayang <svg><use href="#heart"/></svg></button>
+        </section>
+        <!-- 3. Pertanyaan -->
+        <section id="ask" class="screen" hidden>
+          <div class="hero"><i class="spark"></i><i class="spark"></i>
+            <img class="art" src="assets/ilustrasi/nailong-2.webp" alt="Nailong tersipu dengan dua hati kecil"></div>
+          <h1 tabindex="-1">Siap jalanin 2027<br>bareng aku?</h1>
+          <div class="options">
+            <button class="cta" data-next>Siap banget! <svg><use href="#heart"/></svg></button>
+            <button class="cta light" id="wait">Pikir-pikir dulu</button>
+          </div>
+          <p id="tease" role="status"></p>
+        </section>
+        <!-- 4. Kado -->
+        <section id="gift" class="screen" hidden>
+          <div class="hero"><i class="spark"></i><i class="spark"></i>
+            <img class="art" src="assets/ilustrasi/nailong-3.webp" alt="Nailong menawarkan kado berpita merah muda"></div>
+          <h1 tabindex="-1">Yeay, kita lagi!</h1>
+          <p>Aku punya hadiah kecil buat kamu. Nailong yang jagain kadonya. Aku yang milih buat siapa.</p>
+          <div id="countdown" class="countdown">
+            <p>Menuju 1 Januari 2027 · WIB</p>
+            <div class="clock" id="newClock" role="timer"></div>
+          </div>
+          <button class="cta" data-next>Buka kadonya <svg class="forward"><use href="#back"/></svg></button>
+        </section>
+        <!-- 5. Tahun baru -->
+        <section id="newyear" class="screen" hidden>
+          <div class="hero"><i class="spark"></i><i class="spark"></i>
+            <img class="art" src="assets/ilustrasi/nailong-4.webp" alt="Nailong pakai topi pesta dan membawa kembang api"></div>
+          <h1 tabindex="-1">Happy New Year<br><span class="accent">2027!</span></h1>
+          <p>Tahun boleh ganti. Tapi orang yang pengin aku ajak cerita tiap malam masih sama. Kamu.</p>
+          <button class="cta" data-next>Baca suratku <svg><use href="#heart"/></svg></button>
+        </section>
+        <!-- 6. Surat -->
+        <section id="note" class="screen" hidden>
+          <h1 tabindex="-1">Untuk <span class="nama"></span></h1>
+          <div class="stationery">
+            <div class="letter" tabindex="0" id="letter" aria-label="Surat dari pengirim"></div>
+            <div class="readTrack" aria-hidden="true"><span id="progress"></span></div>
+          </div>
+          <span id="readHint">Gulir untuk baca selengkapnya ↓</span>
+          <button class="cta" data-next>Kejutan berikutnya <svg class="forward"><use href="#back"/></svg></button>
+        </section>
+        <!-- 7. Album dan waktu bersama -->
+        <section id="album" class="screen" hidden>
+          <h1 tabindex="-1">Cheers to <span class="accent">2027!</span></h1>
+          <p id="together"></p>
+          <div class="clock" id="loveClock" role="timer"></div>
+          <div id="gallery" class="gallery" role="group" aria-label="Album kita">
+            <button class="photoArrow round" data-slide="-1" aria-label="Foto sebelumnya"><svg><use href="#back"/></svg></button>
+            <button id="picture" aria-label="Perbesar foto"><img id="photo" alt=""><span id="caption"></span></button>
+            <button class="photoArrow round" data-slide="1" aria-label="Foto berikutnya"><svg class="forward"><use href="#back"/></svg></button>
+          </div>
+          <div id="dots" aria-live="polite"></div>
+          <button data-next class="cta">Satu lagi, ya <svg><use href="#heart"/></svg></button>
+        </section>
+        <!-- 8. Penutup -->
+        <section id="end" class="screen" hidden>
+          <div class="hero"><i class="spark"></i><i class="spark"></i>
+            <img class="art" src="assets/ilustrasi/nailong-5.webp" alt="Nailong memeluk hati merah muda"></div>
+          <h1 tabindex="-1">Aku sayang kamu,<br><span class="accent nama"></span><span class="accent">!</span></h1>
+          <p>Kalau kamu senyum pas baca ini, berarti kejutan kecilku berhasil.</p>
+          <div class="signature">Dari <span id="signed"></span> ♡</div>
+          <a class="cta" id="reply" target="_blank" rel="noopener noreferrer"><svg><use href="#message"/></svg><span>Balas lewat WhatsApp</span></a>
+          <button class="replay" id="replay"><svg><use href="#redo"/></svg> Ulang dari awal</button>
+        </section>
+      </div>
+      <div id="steps" aria-hidden="true" hidden></div>
+    </article>
+  </main>
+  <dialog id="zoom" aria-label="Foto ukuran besar">
+    <button id="hideZoom" class="round" aria-label="Tutup foto"><svg><use href="#close"/></svg></button>
+    <img id="zoomPhoto" alt="">
+    <div class="zoomNav">
+      <button class="round" data-slide="-1" aria-label="Foto sebelumnya"><svg><use href="#back"/></svg></button>
+      <span id="zoomLabel"></span>
+      <button class="round" data-slide="1" aria-label="Foto berikutnya"><svg class="forward"><use href="#back"/></svg></button>
+    </div>
+  </dialog>
+  <canvas id="skyFx" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <audio id="song" preload="none" loop src="assets/audio/musik.mp3"></audio>
+</body>
+</html>
