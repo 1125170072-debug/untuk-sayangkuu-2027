@@ -9,7 +9,7 @@
   const heart='<svg aria-hidden="true"><use href="#heart"/></svg>';
   const ready=Boolean(bag && window.Kado && window.crypto?.subtle);
   let pin='', busy=false, error=false, pos=0, tries=0, secret=null, photoIndex=0, since=0;
-  let toastTimer, askedAudio=false, pendingMusic=false, shownYear=Date.now()>=newYear;
+  let toastTimer, autoMusic=true, pendingMusic=false, shownYear=Date.now()>=newYear;
   let lastChange=0;
 
   const toast=msg=>{
@@ -87,20 +87,24 @@
     sound.title=playing?'Jeda musik':'Putar musik';
     sound.setAttribute('aria-label',sound.title);
   }
-  async function playSong(){
+  async function playSong(manual=false){
     if(pendingMusic) return;
     pendingMusic=true;
     try{await music.play()}catch(e){
-      if(e.name!=='AbortError')toast('Musik belum bisa diputar. Coba ketuk ikon nada.');
+      if(e.name!=='AbortError' && (manual || e.name!=='NotAllowedError'))
+        toast('Musik belum bisa diputar. Coba ketuk ikon nada.');
     }finally{pendingMusic=false;syncMusic()}
   }
-  function startMusic(){
-    if(!askedAudio){askedAudio=true;playSong()}
+  function startMusic(event){
+    if(autoMusic && music.paused && !sound.contains(event.target)) playSong();
   }
   music.volume=1;
   ['play','pause','error','ended'].forEach(e=>music.addEventListener(e,syncMusic));
-  sound.onclick=()=>{askedAudio=true;if(music.paused)playSong();else music.pause()};
+  sound.onclick=()=>{autoMusic=false;if(music.paused)playSong(true);else music.pause()};
+  music.addEventListener('playing',()=>{autoMusic=false},{once:true});
+  ['pointerup','click','keydown'].forEach(type=>document.addEventListener(type,startMusic,true));
   syncMusic();
+  playSong();
 
   function defaultHint(){
     $('hint').textContent='Clue: '+(bag?.petunjuk||'Enam angka spesialmu');
@@ -125,7 +129,7 @@
     if(error)resetPin();
     if(value==='clear') return resetPin();
     if(value==='erase') pin=pin.slice(0,-1);
-    else if(/^\d$/.test(value)){startMusic();pin+=value}
+    else if(/^\d$/.test(value))pin+=value;
     else return;
     if(pin.length<6){drawPin();return}
     busy=true;drawPin();$('hint').textContent='Membuka surat…';
